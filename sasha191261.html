@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTRA-GRID 4 | САМЫЙ КРУТОЙ САЙТ</title>
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --pink: #ff00ea;
+            --bg: #0a0a0c;
+        }
+
+        * { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="cyan" stroke="white" stroke-width="2"/></svg>'), auto !important; }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(90deg, #1a1a1a, #333);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid var(--neon);
+            box-shadow: 0 0 20px var(--neon);
+        }
+
+        .age-badge {
+            background: var(--pink);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* Главный контейнер */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Боковая панель (30 вкладок) */
+        nav {
+            width: 250px;
+            background: #111;
+            overflow-y: auto;
+            border-right: 1px solid #444;
+            padding: 10px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 5px;
+            background: #222;
+            border: 1px solid var(--neon);
+            color: var(--neon);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--neon);
+            color: black;
+            transform: translateX(10px);
+        }
+
+        /* Магическое Окно */
+        #magic-window {
+            flex: 1;
+            padding: 30px;
+            background: radial-gradient(circle at center, #1b1b1b 0%, #000 100%);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* "Картинка" без PNG (CSS Арт) */
+        .css-logo {
+            width: 100px;
+            height: 100px;
+            background: var(--neon);
+            margin: 0 auto;
+            position: relative;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation: rotate 5s infinite linear;
+        }
+
+        @keyframes rotate { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+        /* Форма регистрации */
+        .auth-form {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--pink);
+            max-width: 300px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid var(--neon);
+            color: white;
+        }
+
+        /* 3D Секция */
+        .three-d-box {
+            perspective: 1000px;
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cube {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 3s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--neon);
+            background: rgba(0, 242, 255, 0.1);
+        }
+        .front  { transform: translateZ(50px); }
+        .back   { transform: rotateY(180deg) translateZ(50px); }
+        .top    { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+        .left   { transform: rotateY(-90deg) translateZ(50px); }
+        .right  { transform: rotateY(90deg) translateZ(50px); }
+
+        @keyframes spin { to { transform: rotateX(360deg) rotateY(360deg); } }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ULTRA-GRID 4 <span style="font-size: 0.5em; vertical-align: middle;">v4.0.1</span></h1>
+    <p>САМЫЙ КРУТОЙ САЙТ В ИСТОРИИ | <span class="age-badge">Для всех от 5 до 122 лет</span></p>
+</header>
+
+<div class="main-layout">
+    <nav id="sidebar">
+        <!-- Сгенерируем 30 вкладок через JS -->
+    </nav>
+
+    <main id="magic-window">
+        <div id="content">
+            <h2>Добро пожаловать в Будущее!</h2>
+            <div class="css-logo"></div>
+            <p>Это приветствие. Выберите любую из 30 вкладок слева, чтобы активировать функции сайта.</p>
+            <div class="auth-form">
+                <h3>Создать аккаунт</h3>
+                <input type="text" placeholder="Никнейм">
+                <input type="password" placeholder="Пароль">
+                <button class="nav-btn" onclick="alert('Аккаунт создан!')">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    const contentArea = document.getElementById('content');
+    const sidebar = document.getElementById('sidebar');
+
+    // Генерация 30 вкладок
+    const labels = [
+        "🏠 Главная", "🎮 Игровой Движок", "📦 3D Модели", "🚀 Ускоритель", 
+        "👤 Профиль", "💬 Чат", "🎨 Дизайн", "🎥 Видео", "🎵 Музыка", "🛠 Настройки"
+    ];
+
+    for(let i=1; i<=30; i++) {
+        let btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        btn.innerText = labels[i-1] || `Вкладка №${i}`;
+        btn.onclick = () => loadTab(i);
+        sidebar.appendChild(btn);
+    }
+
+    function loadTab(id) {
+        if(id === 1) {
+            contentArea.innerHTML = `<h2>Главная страница</h2><div class="css-logo"></div><p>Вы находитесь в ядре системы ULTRA-GRID 4.</p>`;
+        } else if(id === 2) {
+            contentArea.innerHTML = `
+                <h2>Game Engine V4</h2>
+                <textarea id="code" style="width:100%; height:150px; background:#000; color:#0f0; font-family:monospace;">// Напиши код игры здесь
+console.log('Игра запущена!');</textarea>
+                <br><button class="nav-btn" onclick="alert('Проект скомпилирован!')">ЗАПУСТИТЬ ПРОЕКТ</button>
+                <div style="border: 1px dashed var(--neon); padding: 20px; margin-top:10px;">Окно вывода игры...</div>
+            `;
+        } else if(id === 3) {
+            contentArea.innerHTML = `
+                <h2>Галерея 3D Моделей</h2>
+                <div class="three-d-box">
+                    <div class="cube"><div class="face front"></div><div class="face back"></div><div class="face top"></div><div class="face bottom"></div><div class="face left"></div><div class="face right"></div></div>
+                    <div class="cube" style="animation-delay: 0.5s"><div class="face front" style="border-color:var(--pink)"></div><div class="face back" style="border-color:var(--pink)"></div><div class="face top" style="border-color:var(--pink)"></div><div class="face bottom" style="border-color:var(--pink)"></div><div class="face left" style="border-color:var(--pink)"></div><div class="face right" style="border-color:var(--pink)"></div></div>
+                    <div class="cube" style="animation-delay: 1s"><div class="face front"></div><div class="face back"></div><div class="face top"></div><div class="face bottom"></div><div class="face left"></div><div class="face right"></div></div>
+                </div>
+                <p>Все модели рендерятся в реальном времени!</p>
+            `;
+        } else {
+            contentArea.innerHTML = `<h2>Вкладка ${id}</h2><p>Этот раздел оптимизирован для возраста 5-122 лет. Здесь куча всего крутого!</p><div class="css-logo" style="width:50px; height:50px;"></div>`;
+        }
+    }
+</script>
+
+</body>
+</html>
